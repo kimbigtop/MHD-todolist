@@ -1,0 +1,221 @@
+/* 기본 스타일 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+  background-color: #f1f5f9;
+  color: #334155;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* 투두리스트 전체 영역 */
+.todo-container {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1 / 1.61804;
+  min-height: min-content;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* 타이틀 */
+.title {
+  margin: 10px 0 24px;
+  text-align: center;
+  font-size: 28px;
+}
+
+/* 할 일 생성 영역 */
+#todo-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+/* 입력창 공통 스타일 */
+#todo-input,
+.item-edit-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+/* 버튼 공통 스타일 */
+button {
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* 키보드 포커스 스타일 */
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* 생성 버튼 */
+#submit-btn {
+  padding: 8px 12px;
+  font-size: 14px;
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+#submit-btn:hover {
+  background-color: #1d4ed8;
+}
+
+/* 할 일 리스트 */
+#todo-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 각각의 아이템 */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* 체크박스 */
+.item-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid #64748b;
+  border-radius: 5px;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+/* 체크 표시 */
+.item-checkbox::before {
+  content: '✓';
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1;
+  opacity: 0;
+}
+
+/* 체크된 상태 */
+.item-checkbox:checked {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+.item-checkbox:checked::before {
+  opacity: 1;
+}
+
+/* 아이템 타이틀 */
+.item-title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 수정용 입력창 */
+.item-edit-input {
+  height: 28px;
+  padding: 3px 6px;
+  font-size: 14px;
+}
+
+/* 수정 및 삭제 버튼 */
+.edit-btn,
+.delete-btn {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+
+  display: grid;
+  place-items: center;
+
+  font-size: 15px;
+  line-height: 1;
+  background-color: transparent;
+}
+
+.edit-btn:hover {
+  background-color: #dbeafe;
+}
+
+.delete-btn:hover {
+  background-color: #fee2e2;
+}
+
+/* 완료된 아이템 */
+.item-checkbox:checked + .item-title {
+  color: #64748b;
+  text-decoration: line-through;
+}
+
+/* 숨겨진 요소는 화면에 표시하지 않기 */
+[hidden] {
+  display: none !important;
+}
+
+/* 마우스를 사용하는 환경에서 버튼 표시 제어 */
+@media (hover: hover) and (pointer: fine) {
+  .edit-btn,
+  .delete-btn {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* 아이템에 마우스를 올렸을 때 */
+  .todo-item:hover :is(.edit-btn, .delete-btn),
+
+  /* 버튼의 포커스를 표시해야 할 때 */
+  .edit-btn:focus-visible,
+  .delete-btn:focus-visible,
+
+  /* 수정 모드일 때 */
+  .item-edit-input:not([hidden]) ~ :is(.edit-btn, .delete-btn) {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* 고대비 모드에서는 기본 체크박스 활용 */
+@media (forced-colors: active) {
+  .item-checkbox {
+    appearance: auto;
+    -webkit-appearance: auto;
+    display: inline-block;
+  }
+
+  .item-checkbox::before {
+    content: none;
+  }
+}
